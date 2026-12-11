@@ -7,16 +7,22 @@
 body{margin:0;background:#e9f5f8;color:#153b4b;font:16px/1.5 system-ui,sans-serif;padding:clamp(16px,6vh,68px) 14px}
 main{max-width:440px;margin:auto;background:#ffffff;border:1px solid #c6e3ea;border-top:6px solid #006788;border-radius:18px;padding:28px clamp(16px,5vw,32px);text-align:center;box-shadow:0 12px 42px #00395516}
 img{width:172px;height:85px;object-fit:contain}
-h1{font: bold 38px/1.1 Georgia,serif;margin:12px 0 5px}
+h1{font:bold 38px/1.1 Georgia,serif;margin:12px 0 5px}
 .sub{margin:0;color:#486875}
 section{border-top:1px solid #d0e5eb;margin-top:24px;padding-top:18px}
 h2{font-size:20px;margin:0 0 12px}
 .stars{display:flex;justify-content:center}
-.star{border:0;background:none;color:#547886;font-size:36px;height:50px;width:48px;cursor:pointer;padding:0}
+.star{border:0;background:none;color:#547886;font-size:36px;height:50px;width:48px;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
 .star.on{color:#007099}
-a{display:block;background:#006386;color:white;padding:13px;border-radius:9px;text-decoration:none;font-weight:700;margin-top:18px}
-.feedback a{background:white;color:#006386;border:1px solid #006386}
-.feedback{text-align:left}
+.btn-google{display:block;background:#006386;color:white;padding:13px;border-radius:9px;text-decoration:none;font-weight:700;margin-top:18px}
+.feedback{text-align:left;background:#f4fafc;border:1px solid #c6e3ea;border-radius:12px;padding:16px;margin-top:14px}
+.feedback p{margin:0 0 12px;font-weight:700;font-size:15px;color:#153b4b;text-align:center}
+.feedback label{display:block;font-size:12px;font-weight:700;color:#486875;margin-bottom:4px}
+.feedback input,.feedback textarea{width:100%;background:#ffffff;border:1px solid #b8d8e0;border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;color:#153b4b;margin-bottom:10px}
+.feedback input:focus,.feedback textarea:focus{outline:none;border-color:#006788}
+.btn-submit{width:100%;background:#006386;color:white;border:0;padding:13px;border-radius:9px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;margin-top:4px}
+.btn-submit:hover{background:#005270}
+#thanks{font-weight:600;color:#006386;margin:14px 0 0}
 small{display:block;color:#65544c;margin:6px 0}
 :focus-visible{outline:3px solid #1669a0;outline-offset:3px}
 </style>
@@ -26,9 +32,21 @@ small{display:block;color:#65544c;margin:6px 0}
 <section><h2>¿Cómo estuvo tu visita?</h2>
 <div class="stars" role="group" aria-label="Calificá tu experiencia"></div>
 <div id="details" aria-live="polite">
-<div id="private" class="feedback" hidden><p>¿Qué podríamos mejorar para vos y tu perro?</p><a href="https://wa.me/50663418000" target="_blank" rel="noopener">Comentar en privado por WhatsApp</a></div>
+<div id="private" class="feedback" hidden>
+<p>¿Qué podríamos mejorar para vos y tu perro?</p>
+<form action="https://formspree.io/f/xnpvpble" method="POST">
+<input type="hidden" name="rating" id="rating-value" value="">
+<label for="name">Nombre Completo</label>
+<input type="text" id="name" name="name" required placeholder="Tu nombre">
+<label for="whatsapp">Número de WhatsApp</label>
+<input type="tel" id="whatsapp" name="whatsapp" required placeholder="Ej: 8888-8888">
+<label for="feedback">Comentario privado para gerencia</label>
+<textarea id="feedback" name="feedback" rows="3" required placeholder="Contanos qué pasó..."></textarea>
+<button type="submit" class="btn-submit">Enviar comentario privado</button>
+</form>
+</div>
 <p id="thanks" hidden>¡Gracias por visitarnos! Podés compartir tu experiencia en Google.</p></div>
-<a href="https://search.google.com/local/writereview?placeid=ChIJA5HtokL5oI8Rmshp62FA9Ps" target="_blank" rel="noopener">Dejar una reseña en Google ↗</a>
+<a class="btn-google" href="https://search.google.com/local/writereview?placeid=ChIJA5HtokL5oI8Rmshp62FA9Ps" target="_blank" rel="noopener">Dejar una reseña en Google ↗</a>
 </section>
 <section><h2>Escaneá para reseñar en Google</h2>
 <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAAAAAAb2I2mAAAEFElEQVR4nO2d0a7cMAhESdX//+XtUxstBTxsVFUzO/N0N4mdHKEgDDj3eoW4fvzvB/jnMiG/TMgvE/LLhPwyIb9MyC8T8suE/DIhv35WB6/zuDu9c73/bCdoR1QTpFle66e6pW9DE/JLn7D0NBFRv7URUb/xrbe4fQTgNz70JfNYfRuakF/6hL2niYi/3t8qdEl+4youieK61t0A8cv8VEn6NjQhv/QJD54GUPXaV+ujec3UuqrHVXh9G5qQX/qEzz1NWh+hS6goRrRe6om70behCfmlT3jwNMAr3i500kopuZHKyaS/Zs+FSt+GJuSXPmHvaYD0bEQMHqT1KtWN0LHoU93St6EJ+aVPeD1ZmLReYFUDn52RV09HmZBf+oR9P81cA3oVl3zY9TJXq9rr2vmS9G1oQn7pE5YxTeVpVvEG4BSAVREQGQGLM30bmpBf+oSHPE0VpqALnfmSVb17le1J0rehCfmlT3jI06BNMPF+ApglqcoDtydW8ZW+DU3IL33C3tO0edvoTnzotObMDpr8uS9O0rehCfmlT3jI06Rj0Z3YO5kojqHdO6sn0LehCfmlT4isnma1meO5mA3sqEKHzWlrfRuakF/6hMhXI+YFVrvNsl1Wzdu4q/o58FSOaYRlQn4hX414shNpzu+m+aqvS8zzATGXvg1NyC99QqTKXUUPQEK3dRltsAMUoPYtw/o2NCG/9Al3nXtAOqY9O3f4Aemd6pjzNGFCBekTljFNu7F6dQwdkfzGXDWvzs6hlb4NTcgvfcJDRrj1Oa2jSBOkSdvlUjusVZVDrqRvQxPyS5/wkBGefU47LP6M3ff+AvlntG84Ir7Bhibklz4h3E8zByzVJatsCjDzfhNmRHyDDU3IL31CZDfChwXuNBXQVAMU1vdPpW9DE/JLn7CvPd1C9yWkS4AEzn7f06rTOCK+wYYm5Jc+4cHTAIHDvOuyPQbsXZofA42v9G1oQn7pEz7vp6mG7R7hfRjguVZBlr4NTcgvfULkv7CgdexVOQm4W/VzHlZJ34Ym5Jc+IeJp5p2OEQElTdrdDW0/TetkVn03+jY0Ib/0CZ//b4RKQBfN/bOaarVccu1JXSbkF1J7qtRuMACKTdWwdHOgNce1p98yIb/0CZGvRiSl1c79xlcnqrFpe1N137YzuJpqdoz6NjQhv/QJD3kaIGa4T8w1oNlRzKEVmhqqpG9DE/JLnxDJCM+qMr3ommmfDE4RFFDQ0rehCfmlT/jc00QE1GgTxSXAgqgKe9CCeUR8gw1NyC99woOnQfdt3wL2M1UXp6AIbSh2TBMmVJA+4eHrnrOqXMvcBNN+/mF2UNUEaFONvg1NyC99wkf9NBTSt6EJ+WVCfpmQXybklwn5ZUJ+mZBfJuSXCfn1C1OyRd7uOpngAAAAAElFTkSuQmCC" width="225" height="225" style="width:225px;max-width:100%;height:auto;border-radius:0" alt="Reseñá Dogmático en Google">
@@ -45,6 +63,7 @@ if (location.hostname === 'pass.auralinkdigital.com' && /^\/dogmatico(?:\/index\
   document.querySelector('#preview').remove();
 }
 const stars = document.querySelector('.stars');
+const ratingInput = document.querySelector('#rating-value');
 for (let value = 1; value <= 5; value++) {
   const button = document.createElement('button');
   button.className = 'star';
@@ -57,6 +76,7 @@ for (let value = 1; value <= 5; value++) {
       star.textContent = i < value ? '★' : '☆';
       star.setAttribute('aria-pressed', String(i + 1 === value));
     });
+    ratingInput.value = value + (value === 1 ? ' estrella' : ' estrellas');
     document.querySelector('#private').hidden = value > 3;
     document.querySelector('#thanks').hidden = value < 4;
   };
