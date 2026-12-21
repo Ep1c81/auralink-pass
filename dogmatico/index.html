@@ -26,6 +26,15 @@ h2{font-size:20px;margin:0 0 12px}
 #redirecting{font-weight:700;color:#006386;margin:14px 0 0}
 .qr-code{width:200px;height:200px;max-width:100%;margin:4px auto 0;display:block;border-radius:10px;border:1px solid #d0e5eb}
 small{display:block;color:#486875;margin:8px 0 0}
+footer{border-top:1px solid #d0e5eb;margin-top:22px;padding-top:16px}
+.footer-label{margin:0 0 12px;font-size:13px;font-weight:600;color:#486875;letter-spacing:.02em}
+.socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.social-link{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;color:#ffffff;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:transform .12s,box-shadow .12s,opacity .12s}
+.social-link:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.18);opacity:.95}
+.social-link:active{transform:scale(.97)}
+.social-link svg{width:17px;height:17px;fill:currentColor;flex-shrink:0}
+.social-ig{background:linear-gradient(135deg,#f58529 0%,#dd2a7b 52%,#8134af 82%,#515bd4 100%)}
+.social-fb{background:#1877f2}
 :focus-visible{outline:3px solid #1669a0;outline-offset:3px}
 </style>
 </head>
@@ -62,6 +71,20 @@ small{display:block;color:#486875;margin:8px 0 0}
 <img class="qr-code" src="https://quickchart.io/qr?text=https%3A%2F%2Fsearch.google.com%2Flocal%2Fwritereview%3Fplaceid%3DChIJA5HtokL5oI8Rmshp62FA9Ps&size=250&margin=2" alt="Código QR para reseñar Dogmático en Google">
 <small>Este QR abre Google Reviews directamente.</small>
 </section>
+
+<footer>
+  <p class="footer-label">Seguinos en redes</p>
+  <div class="socials">
+    <a class="social-link social-ig" href="https://www.instagram.com/dogmatico.cr/?hl=en" target="_blank" rel="noopener" aria-label="Instagram de Dogmático">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.5 6a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17.5 6z"/></svg>
+      Instagram
+    </a>
+    <a class="social-link social-fb" href="https://www.facebook.com/dogmatico.cr/" target="_blank" rel="noopener" aria-label="Facebook de Dogmático">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+      Facebook
+    </a>
+  </div>
+</footer>
 </main>
 
 <script>
